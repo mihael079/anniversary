@@ -1,0 +1,264 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>20th Anniversary — Appa & Amma</title>
+<style>
+/* Body */
+body {
+  margin: 0;
+  font-family: "Segoe UI", sans-serif;
+  background: radial-gradient(circle at top, #ffe6cc, #ffcc99);
+  height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+}
+
+/* Card container */
+.card {
+  width: 650px;
+  height: 450px;
+  display: flex;
+  perspective: 1500px;
+  position: relative;
+}
+
+/* Left static half */
+.left-half {
+  width: 50%;
+  height: 100%;
+  background: linear-gradient(145deg, #fff8e1, #ffecb3);
+  border-left: 5px solid gold;
+  border-radius: 10px 0 0 10px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  position: relative;
+  text-align: center;
+}
+.left-half .floral-top, .left-half .floral-bottom {
+  position: absolute;
+  font-size: 24px;
+}
+.left-half .floral-top { top: 10px; }
+.left-half .floral-bottom { bottom: 10px; }
+
+.left-half h1.main-title {
+  font-size: 42px;
+  color: #b8860b;
+  margin: 0;
+  line-height: 1.2;
+  font-weight: bold;
+  text-align: center;
+}
+.left-half p.caption {
+  font-size: 16px;
+  color: #8b4513;
+  margin-top: 12px;
+  font-style: italic;
+  text-align: center;
+}
+
+/* Right flip half */
+.right-half {
+  width: 50%;
+  height: 100%;
+  perspective: 1500px;
+  position: relative;
+  border-right: 5px solid gold;
+  border-radius: 0 10px 10px 0;
+  overflow: hidden;
+}
+.right-half .face {
+  position: absolute;
+  width: 100%;
+  height: 100%;
+  backface-visibility: hidden;
+  transition: transform 1s ease-in-out;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  border-radius: 0 10px 10px 0;
+  text-align: center;
+  padding: 20px;
+}
+.front-right { 
+  background: linear-gradient(145deg, #fff8e1, #ffecb3); 
+}
+.back-right { 
+  background: linear-gradient(145deg, #fff0f5, #ffe6f0); 
+  transform: rotateY(180deg); 
+}
+
+.right-half.open .front-right { transform: rotateY(-180deg); }
+.right-half.open .back-right { transform: rotateY(0deg); }
+
+/* Text */
+.front-right h1 {
+  font-size: 28px;
+  color: #b8860b;
+  margin: 0;
+}
+.front-right p {
+  font-size: 16px;
+  color: #333;
+  margin: 10px 0 0 0;
+}
+.back-right h2 {
+  font-size: 28px;
+  color: #c2185b;
+  margin: 0 0 10px 0;
+}
+.back-right p {
+  font-size: 16px;
+  color: #444;
+  margin: 0;
+}
+
+/* Buttons */
+.button {
+  margin-top: 20px;
+  padding: 10px 20px;
+  border: none;
+  background: gold;
+  color: #333;
+  font-weight: bold;
+  border-radius: 12px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+.button:hover {
+  transform: scale(1.05);
+  background: #ffd700;
+}
+
+/* Floral decorations */
+.floral-top { position: absolute; top: 10px; font-size: 24px; }
+.floral-bottom { position: absolute; bottom: 10px; font-size: 24px; }
+
+/* Floating hearts */
+.hearts {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+  overflow: hidden;
+}
+.heart {
+  position: absolute;
+  color: red;
+  font-size: 22px;
+  animation: float 6s linear infinite;
+}
+@keyframes float {
+  from { transform: translateY(100vh) scale(1); opacity: 1; }
+  to { transform: translateY(-10vh) scale(1.5); opacity: 0; }
+}
+
+/* Confetti canvas */
+#confetti {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+  pointer-events: none;
+}
+</style>
+</head>
+<body>
+
+<div class="card">
+  <!-- Left static half -->
+  <div class="left-half">
+    <div class="floral-top">🌸🌺🌸</div>
+    <h1 class="main-title">Happy 20th Anniversary</h1>
+    <p class="caption">— John’s, Mihael and Elaina —</p>
+    <div class="floral-bottom">🌸🌺🌸</div>
+  </div>
+
+  <!-- Right flipping half -->
+  <div class="right-half" id="rightHalf">
+    <div class="face front-right">
+      <div class="floral-top">🌸💐🌸</div>
+      <h1>To Appa & Amma</h1>
+      <p>With love and gratitude</p>
+      <button class="button" onclick="openCard()">Open Card</button>
+      <div class="floral-bottom">🌸💐🌸</div>
+    </div>
+
+<div class="face back-right">
+      <div class="floral-top">🌼💐🌼</div>
+      <h2>Forever Together ❤️</h2>
+      <p>Your love inspires us every day!<br>May your bond grow stronger each year!</p>
+      <button class="button" onclick="closeCard()">Close Card</button>
+      <div class="floral-bottom">🌼💐🌼</div>
+    </div>
+  </div>
+</div>
+
+<!-- Floating hearts -->
+<div class="hearts" id="hearts"></div>
+
+<!-- Confetti -->
+<canvas id="confetti"></canvas>
+
+<script>
+// Right half open/close
+const rightHalf = document.getElementById('rightHalf');
+function openCard() { rightHalf.classList.add('open'); }
+function closeCard() { rightHalf.classList.remove('open'); }
+
+// Floating hearts
+function createHeart(){
+  const heart = document.createElement("div");
+  heart.className = "heart";
+  heart.style.left = Math.random()*100 + "vw";
+  heart.style.fontSize = (20+Math.random()*20)+"px";
+  heart.textContent = "❤";
+  heart.style.animationDuration = (4+Math.random()*4)+"s";
+  document.getElementById("hearts").appendChild(heart);
+  setTimeout(()=>heart.remove(),6000);
+}
+setInterval(createHeart,700);
+
+// Confetti
+const confetti = document.getElementById('confetti');
+const ctx = confetti.getContext('2d');
+confetti.width = window.innerWidth;
+confetti.height = window.innerHeight;
+const pieces = Array.from({length:150}).map(()=>({
+  x: Math.random()*confetti.width,
+  y: Math.random()*confetti.height,
+  w: 8,
+  h: 12,
+  color: hsl(${Math.random()*360},100%,50%),
+  speed: 2+Math.random()*3
+}));
+function drawConfetti(){
+  ctx.clearRect(0,0,confetti.width,confetti.height);
+  for(const p of pieces){
+    ctx.fillStyle = p.color;
+    ctx.fillRect(p.x,p.y,p.w,p.h);
+    p.y += p.speed;
+    if(p.y > confetti.height) p.y = -10;
+  }
+  requestAnimationFrame(drawConfetti);
+}
+drawConfetti();
+window.addEventListener("resize", ()=>{
+  confetti.width = window.innerWidth;
+  confetti.height = window.innerHeight;
+});
+</script>
+</body>
+</html>
